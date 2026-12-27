@@ -1,0 +1,37 @@
+name: Aggregate device report
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  aggregate:
+    if: contains(github.event.issue.labels.*.name, 'device-report')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Aggregate report into coverage database
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 scripts/aggregate_issue.py
+      - name: Validate coverage database
+        run: python3 scripts/validate_coverage.py
+      - name: Commit updated coverage database
+        run: |
+          if git diff --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add coverage/coverage.json
+          git commit -m "Aggregate device report #${{ github.event.issue.number }}"
+          git push
+      - name: Close aggregated issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close "${{ github.event.issue.number }}" --comment "已汇总进覆盖数据库，感谢上报。"
