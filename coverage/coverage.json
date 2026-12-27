@@ -1,0 +1,25 @@
+{
+  "schema": "temproot-coverage-db-v1",
+  "generated_at": "2026-12-28",
+  "catalog": {
+    "exact_profiles": 87,
+    "by_kernel_family": {
+      "5.10": 2,
+      "5.15": 10,
+      "6.1": 28,
+      "6.12": 14,
+      "6.6": 33
+    }
+  },
+  "summary": {
+    "records": 0,
+    "unique_models": 0,
+    "unique_kernels": 0,
+    "exact": 0,
+    "family_beta": 0,
+    "patched": 0,
+    "no_match": 0,
+    "total_reports": 0
+  },
+  "records": []
+}
