@@ -1,0 +1,22 @@
+name: 机型上报
+description: 上报一台设备的适配信息，帮助扩充覆盖数据库
+title: "[机型上报] "
+labels: ["device-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请粘贴 TempRoot 生成的机型上报 JSON。不要提交 IMEI、序列号、手机号、账号或卡密。
+  - type: textarea
+    id: report
+    attributes:
+      label: 机型上报 JSON
+      description: 从 TempRoot 首页「覆盖数据库」复制
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明
+      description: 例如是否已找到对应 boot.img、是否测试过 profile
