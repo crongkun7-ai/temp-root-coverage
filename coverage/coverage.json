@@ -12,14 +12,30 @@
     }
   },
   "summary": {
-    "records": 0,
-    "unique_models": 0,
-    "unique_kernels": 0,
+    "records": 1,
+    "unique_models": 1,
+    "unique_kernels": 1,
     "exact": 0,
-    "family_beta": 0,
+    "family_beta": 1,
     "patched": 0,
     "no_match": 0,
-    "total_reports": 0
+    "total_reports": 1
   },
-  "records": []
+  "records": [
+    {
+      "model": "HUAWEI NOH-AN01",
+      "codename": "HWNOH / NOH-AN01",
+      "android": "12 (SDK 31)",
+      "sdk": 31,
+      "security_patch": "2021-10-05",
+      "kernel": "5.10.43",
+      "abi": "arm64-v8a, armeabi-v7a, armeabi",
+      "page_size": "4096 B",
+      "selinux": "—",
+      "fingerprint": "HUAWEI/NOH-AN01/HWNOH:12/HUAWEINOH-AN01/104.2.0.196C00:user/release-keys",
+      "match_status": "family-beta",
+      "report_count": 1,
+      "last_seen": "2026-12-28 18:01"
+    }
+  ]
 }
