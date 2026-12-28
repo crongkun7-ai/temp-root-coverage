@@ -1,7 +1,10 @@
 name: Aggregate device report
 on:
   issues:
-    types: [opened]
+    types: [opened, reopened]
+concurrency:
+  group: aggregate-device-report
+  cancel-in-progress: false
 permissions:
   contents: write
   issues: write
@@ -21,16 +24,29 @@ jobs:
       - name: Validate coverage database
         run: python3 scripts/validate_coverage.py
       - name: Commit updated coverage database
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
-          if git diff --quiet; then
-            echo "no change"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add coverage/coverage.json
-          git commit -m "Aggregate device report #${{ github.event.issue.number }}"
-          git push
+          for attempt in 1 2 3 4 5; do
+            if git diff --quiet; then
+              echo "no change"
+              exit 0
+            fi
+            git add coverage/coverage.json
+            git commit -m "Aggregate device report #${{ github.event.issue.number }}"
+            if git push; then
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt); syncing with latest main and re-aggregating"
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/aggregate_issue.py
+            python3 scripts/validate_coverage.py
+          done
+          echo "failed to push coverage database after retries" >&2
+          exit 1
       - name: Close aggregated issue
         env:
           GH_TOKEN: ${{ github.token }}
